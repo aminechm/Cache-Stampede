@@ -1,0 +1,17 @@
+{
+  "name": "cache-stampede",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "tsc": "^2.0.4",
+    "typescript": "^7.0.2"
+  }
+}
