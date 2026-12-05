@@ -14,11 +14,4 @@ async function getUserBreaksWhenCacheStampede(id: string): Promise<User> {
   return user;
 }
 
-await Promise.all(
-  Array.from({ length: 20 }, () => getUserBreaksWhenCacheStampede("42")),
-);
-await Promise.all(
-  Array.from({ length: 3 }, () => getUserBreaksWhenCacheStampede("42")),
-);
-
 export { getUserBreaksWhenCacheStampede };

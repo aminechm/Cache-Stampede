@@ -27,11 +27,4 @@ async function getUserWithPromiseDeduplication(id: string): Promise<User> {
   return promise;
 }
 
-await Promise.all(
-  Array.from({ length: 20 }, () => getUserWithPromiseDeduplication("42")),
-);
-await Promise.all(
-  Array.from({ length: 3 }, () => getUserWithPromiseDeduplication("42")),
-);
-
 export { getUserWithPromiseDeduplication };
