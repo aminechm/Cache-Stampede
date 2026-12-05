@@ -9,7 +9,7 @@ A small TypeScript exercise demonstrating the cache stampede problem and how to 
 
 ```bash
 npm install
-node --test cache.test.ts
+npm run test cache.test.ts
 ```
 
 Uses Node.js 22.18+ and its built-in test runner, with no external runtime dependencies.
