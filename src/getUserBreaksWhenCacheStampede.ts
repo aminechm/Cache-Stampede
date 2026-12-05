@@ -1,7 +1,9 @@
 import { cache, database } from "./cacheAndDatabase.ts";
 import type { User } from "./types.ts";
 
-async function getUserBreaksWhenCacheStampede(id: string): Promise<User> {
+export async function getUserBreaksWhenCacheStampede(
+  id: string,
+): Promise<User> {
   if (cache.has(id)) {
     console.log("cache hit");
     return cache.get(id);
@@ -13,5 +15,3 @@ async function getUserBreaksWhenCacheStampede(id: string): Promise<User> {
 
   return user;
 }
-
-export { getUserBreaksWhenCacheStampede };

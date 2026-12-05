@@ -1,9 +1,9 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 
-import { cache, database } from "./cacheAndDatabase.ts";
-import { getUserBreaksWhenCacheStampede } from "./getUserBreaksWhenCacheStampede.ts";
-import { getUserWithPromiseDeduplication } from "./getUserWithPromiseDeduplication.ts";
+import { cache, database } from "#src/cacheAndDatabase.ts";
+import { getUserBreaksWhenCacheStampede } from "#src/getUserBreaksWhenCacheStampede.ts";
+import { getUserWithPromiseDeduplication } from "#src/getUserWithPromiseDeduplication.ts";
 
 beforeEach(() => cache.clear());
 

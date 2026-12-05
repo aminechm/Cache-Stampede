@@ -3,7 +3,9 @@ import type { User } from "./types.ts";
 
 const pending = new Map<string, Promise<User>>();
 
-async function getUserWithPromiseDeduplication(id: string): Promise<User> {
+export async function getUserWithPromiseDeduplication(
+  id: string,
+): Promise<User> {
   if (cache.has(id)) {
     console.log("cache hit");
     return cache.get(id);
@@ -26,5 +28,3 @@ async function getUserWithPromiseDeduplication(id: string): Promise<User> {
 
   return promise;
 }
-
-export { getUserWithPromiseDeduplication };

@@ -6,6 +6,9 @@
     "test": "node --test"
   },
   "type": "module",
+  "imports": {
+    "#src/*": "./src/*"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
