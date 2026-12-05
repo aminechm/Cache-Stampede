@@ -1,26 +1,26 @@
 import { cache, database } from "./cacheAndDatabase.ts";
-import { User } from "./types.ts";
+import type { User } from "./types.ts";
 
 const pending = new Map<string, Promise<User>>();
 
 async function getUserWithPromiseDeduplication(id: string): Promise<User> {
-  const cached = cache.get(id);
-
-  if (cached !== undefined) {
+  if (cache.has(id)) {
     console.log("cache hit");
-    return cached;
+    return cache.get(id);
   }
 
   const existing = pending.get(id);
   if (existing) return existing;
 
-  const promise = database
-    .fetchUser(id)
-    .then((user) => {
+  const promise = (async () => {
+    try {
+      const user = await database.fetchUser(id);
       cache.set(id, user);
       return user;
-    })
-    .finally(() => pending.delete(id));
+    } finally {
+      pending.delete(id);
+    }
+  })();
 
   pending.set(id, promise);
 

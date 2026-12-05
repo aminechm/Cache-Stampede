@@ -1,5 +1,5 @@
 import { cache, database } from "./cacheAndDatabase.ts";
-import { User } from "./types.ts";
+import type { User } from "./types.ts";
 
 async function getUserNaive(id: string): Promise<User> {
   if (cache.has(id)) {
@@ -8,7 +8,9 @@ async function getUserNaive(id: string): Promise<User> {
   }
 
   const user = await database.fetchUser(id);
+
   cache.set(id, user);
+
   return user;
 }
 
